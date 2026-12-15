@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samy Gamal Elshaeir | Flutter and Python developer</title>
-<meta name="description" content="Computer science student in Egypt. I build Flutter and Python apps end to end, from the first screen to the build you can download and run.">
+<title>Samy Gamal Elshaeir | Software Engineer</title>
+<meta name="description" content="Software engineer and computer science student in Egypt. I build Flutter and Python apps end to end, from the first screen to the build you can download and run.">
 <meta name="author" content="Samy Gamal Elshaeir">
 <meta name="theme-color" content="#0b0d10">
 <link rel="canonical" href="https://samygamalelshaeir-lab.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Samy Gamal Elshaeir">
-<meta property="og:description" content="Computer science student in Egypt. I build Flutter and Python apps end to end.">
+<meta property="og:title" content="Samy Gamal Elshaeir, Software Engineer">
+<meta property="og:description" content="Software engineer and computer science student in Egypt. I build Flutter and Python apps end to end.">
 <meta property="og:url" content="https://samygamalelshaeir-lab.github.io/">
 <meta property="og:image" content="https://samygamalelshaeir-lab.github.io/assets/medical.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,14 +20,15 @@
     --bg: #0b0d10;
     --panel: #101318;
     --panel-hover: #131820;
-    --line: #1e242e;
-    --line-strong: #2a323f;
+    --line: #1d222b;
+    --line-strong: #2b3441;
     --text: #e9edf3;
-    --body: #b9c2cf;
-    --muted: #8b95a5;
+    --body: #b6bfcc;
+    --muted: #85909f;
+    --faint: #6b7686;
     --accent: #5b9cff;
+    --accent-hover: #7cb2ff;
     --accent-ink: #07121f;
-    --radius: 14px;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -40,91 +41,84 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
   }
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  a:focus-visible, .btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 8px;
-  }
+  a:hover { color: var(--accent-hover); }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
   /* hero */
-  .hero { padding: 104px 0 72px; }
-  .hero h1 {
+  .hero { padding: 96px 0 84px; }
+  .role {
     margin: 0 0 20px;
-    font-size: clamp(38px, 6.4vw, 62px);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero h1 {
+    margin: 0 0 24px;
+    font-size: clamp(36px, 5.6vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
     font-weight: 600;
   }
   .lead {
-    margin: 0 0 32px;
-    max-width: 34ch;
-    font-size: clamp(17px, 2.3vw, 21px);
-    line-height: 1.5;
+    margin: 0 0 36px;
+    max-width: 44ch;
+    font-size: clamp(17px, 2vw, 19px);
+    line-height: 1.6;
     color: var(--body);
   }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 0 18px;
+    min-height: 46px;
+    padding: 0 20px;
     border: 1px solid var(--line-strong);
     border-radius: 10px;
     background: transparent;
     color: var(--text);
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 500;
+    letter-spacing: 0.005em;
     text-decoration: none;
-    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
-  .btn:hover { background: var(--panel-hover); border-color: #3a4453; text-decoration: none; }
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    font-weight: 600;
-  }
-  .btn.primary:hover { background: #74aaff; border-color: #74aaff; }
-  .meta { margin: 0; color: var(--muted); font-size: 15px; }
-  .meta span { color: #5f6a7a; margin: 0 8px; }
+  .btn:hover { background: var(--panel-hover); border-color: #3b4553; color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
+  .meta { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .meta .sep { color: #4d5765; margin: 0 10px; }
 
   /* sections */
-  section { padding: 8px 0 40px; }
+  section { padding: 0 0 84px; }
   .label {
-    margin: 0 0 22px;
-    font-size: 12px;
+    margin: 0 0 26px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--faint);
   }
 
   /* project cards */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .card {
     display: flex;
     flex-direction: column;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 16px;
     overflow: hidden;
-    transition: border-color 180ms ease, transform 180ms ease;
+    transition: border-color 180ms ease;
   }
-  .card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-  .shot { display: block; background: #0e1116; border-bottom: 1px solid var(--line); }
+  .card:hover { border-color: var(--line-strong); }
+  .shot { display: block; background: #0e1116; border-bottom: 1px solid var(--line); line-height: 0; }
   .shot img {
     display: block;
     width: 100%;
@@ -133,22 +127,23 @@
     object-fit: cover;
     object-position: top center;
   }
-  .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
-  .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-  .card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--body); }
-  .stack { margin-top: 12px; font-size: 13px; letter-spacing: 0.01em; color: var(--muted); }
-  .card-links { margin-top: 16px; display: flex; gap: 18px; font-size: 14.5px; font-weight: 500; }
+  .card-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { margin: 0 0 9px; font-size: 17px; font-weight: 600; letter-spacing: -0.012em; }
+  .card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--body); }
+  .stack { margin-top: 12px; font-size: 12.5px; letter-spacing: 0.015em; color: var(--faint); }
+  .card-links { margin-top: auto; padding-top: 20px; display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
 
   /* skills */
-  .chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .chips li {
     padding: 7px 13px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--panel);
     color: var(--body);
-    font-size: 13.5px;
-    line-height: 1.4;
+    font-size: 13px;
+    line-height: 1.45;
+    white-space: nowrap;
   }
 
   /* certifications */
@@ -156,39 +151,32 @@
   .certs li {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
     align-items: baseline;
-    padding: 13px 0;
+    gap: 4px 20px;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 15px;
+    font-size: 14.5px;
   }
   .cert-name { color: var(--text); }
-  .cert-issuer { color: var(--muted); font-size: 14px; margin-left: auto; }
-  @media (max-width: 620px) {
-    .cert-issuer { margin-left: 0; flex-basis: 100%; }
-  }
+  .cert-issuer { margin-left: auto; color: var(--faint); font-size: 13.5px; }
 
   /* contact */
-  .contact-list { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
-  footer {
-    padding: 40px 0 56px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-  }
+  .contact-list { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 0; list-style: none; font-size: 15.5px; }
+  footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13.5px; }
 
   @media (max-width: 760px) {
-    .wrap { padding: 0 18px; }
-    .hero { padding: 64px 0 44px; }
-    .lead { max-width: none; }
+    .wrap { padding: 0 20px; }
+    .hero { padding: 64px 0 56px; }
+    .lead { max-width: none; margin-bottom: 32px; }
+    section { padding-bottom: 56px; }
     .grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    section { padding-bottom: 28px; }
-    .btn { flex: 1 1 calc(50% - 5px); min-width: 140px; }
+    .btn { flex: 1 1 calc(50% - 5px); min-width: 132px; }
+    .cert-issuer { margin-left: 0; flex-basis: 100%; }
+    .card-links { padding-top: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .card, .btn { transition: none; }
-    .card:hover { transform: none; }
+    .btn, .card { transition: none; }
   }
 </style>
 </head>
@@ -196,6 +184,7 @@
 <div class="wrap">
 
   <header class="hero">
+    <p class="role">Software Engineer</p>
     <h1>Samy Gamal Elshaeir</h1>
     <p class="lead">I build apps end to end. Flutter and Python, from the first screen to the build you can download and run.</p>
     <div class="actions">
@@ -204,7 +193,7 @@
       <a class="btn" href="mailto:samygamalelshaeir@gmail.com">Email</a>
       <a class="btn primary" href="assets/Samy-CV.pdf" download>Download CV</a>
     </div>
-    <p class="meta">Computer science student at King Salman International University, graduating 2028<span>&#183;</span>Egypt<span>&#183;</span>Open to internships</p>
+    <p class="meta">Computer science student at King Salman International University, graduating 2028<span class="sep">/</span>Egypt<span class="sep">/</span>Open to internships</p>
   </header>
 
   <section aria-labelledby="projects">
@@ -249,7 +238,7 @@
 
       <article class="card">
         <a class="shot" href="https://github.com/samygamalelshaeir-lab/hand-control" aria-label="Open the Hand Control repository">
-          <img src="assets/handcontrol.webp" alt="Hand Control window showing a tracked hand, the detected gesture and the mapped action" width="960" height="600" loading="lazy" decoding="async">
+          <img src="assets/handcontrol.webp" alt="Hand Control window showing a tracked hand, the detected gesture and the mapped action" width="551" height="344" loading="lazy" decoding="async">
         </a>
         <div class="card-body">
           <h3>Hand Control</h3>
@@ -293,6 +282,8 @@
       <li>Flutter</li>
       <li>Dart</li>
       <li>JavaScript</li>
+      <li>HTML</li>
+      <li>CSS</li>
       <li>Java</li>
       <li>C++</li>
       <li>Assembly</li>
