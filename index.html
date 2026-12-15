@@ -3,155 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samy Gamal Elshaeir | Computer science student</title>
-<meta name="description" content="Computer science student at King Salman International University in Egypt. I build Flutter and Python apps end to end.">
+<title>Samy Gamal Elshaeir | Flutter and Python developer</title>
+<meta name="description" content="Computer science student in Egypt. I build Flutter and Python apps end to end, from the first screen to the build you can download and run.">
 <meta name="author" content="Samy Gamal Elshaeir">
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="https://samygamalelshaeir-lab.github.io/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Samy Gamal Elshaeir">
 <meta property="og:description" content="Computer science student in Egypt. I build Flutter and Python apps end to end.">
-<meta property="og:type" content="profile">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231552b0'/%3E%3Ctext x='50' y='70' font-family='Helvetica,Arial,sans-serif' font-size='56' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://samygamalelshaeir-lab.github.io/">
+<meta property="og:image" content="https://samygamalelshaeir-lab.github.io/assets/medical.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d10'/%3E%3Ctext x='50' y='69' font-family='Helvetica,Arial,sans-serif' font-size='54' font-weight='600' fill='%235b9cff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --ink: #16191f;
-    --body: #454d5a;
-    --muted: #6b7280;
-    --line: #e5e7eb;
-    --link: #1552b0;
+    --bg: #0b0d10;
+    --panel: #101318;
+    --panel-hover: #131820;
+    --line: #1e242e;
+    --line-strong: #2a323f;
+    --text: #e9edf3;
+    --body: #b9c2cf;
+    --muted: #8b95a5;
+    --accent: #5b9cff;
+    --accent-ink: #07121f;
+    --radius: 14px;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: #fff;
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 16.5px;
-    line-height: 1.65;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  main {
-    max-width: 680px;
+  .wrap {
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 64px 22px 72px;
+    padding: 0 24px;
   }
-  a {
-    color: var(--link);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(21, 82, 176, 0.28);
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
   }
-  a:hover, a:focus { border-bottom-color: var(--link); }
-  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  h1 {
-    font-size: clamp(27px, 6.4vw, 34px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    font-weight: 650;
-    margin: 0 0 14px;
+
+  /* hero */
+  .hero { padding: 104px 0 72px; }
+  .hero h1 {
+    margin: 0 0 20px;
+    font-size: clamp(38px, 6.4vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 600;
   }
-  .lede {
-    margin: 0;
-    max-width: 46ch;
-    font-size: 17.5px;
+  .lead {
+    margin: 0 0 32px;
+    max-width: 34ch;
+    font-size: clamp(17px, 2.3vw, 21px);
+    line-height: 1.5;
     color: var(--body);
   }
-  section { margin-top: 50px; }
-  h2 {
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+  .btn:hover { background: var(--panel-hover); border-color: #3a4453; text-decoration: none; }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .btn.primary:hover { background: #74aaff; border-color: #74aaff; }
+  .meta { margin: 0; color: var(--muted); font-size: 15px; }
+  .meta span { color: #5f6a7a; margin: 0 8px; }
+
+  /* sections */
+  section { padding: 8px 0 40px; }
+  .label {
+    margin: 0 0 22px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
-    font-weight: 600;
-    margin: 0 0 6px;
   }
-  .proj {
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
+
+  /* project cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
-  .proj h3 {
-    margin: 0 0 6px;
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 180ms ease, transform 180ms ease;
   }
-  .proj p { margin: 0; color: var(--body); }
-  .links { margin: 10px 0 0; font-size: 15px; }
-  .links a { margin-right: 18px; font-weight: 500; }
-  .skills { margin: 0; color: var(--body); max-width: 52ch; }
-  .contact { margin: 0; font-size: 16.5px; }
-  .contact a { margin-right: 20px; }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+  .shot { display: block; background: #0e1116; border-bottom: 1px solid var(--line); }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+  .stack { margin-top: 12px; font-size: 13px; letter-spacing: 0.01em; color: var(--muted); }
+  .card-links { margin-top: 16px; display: flex; gap: 18px; font-size: 14.5px; font-weight: 500; }
+
+  /* skills */
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+  .chips li {
+    padding: 7px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--body);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  /* contact */
+  .contact-list { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
   footer {
-    margin-top: 54px;
-    padding-top: 20px;
+    padding: 40px 0 56px;
     border-top: 1px solid var(--line);
-    font-size: 14px;
     color: var(--muted);
+    font-size: 14px;
   }
-  @media (max-width: 520px) {
-    main { padding: 40px 18px 56px; }
-    section { margin-top: 40px; }
-    .links a { display: inline-block; margin: 0 18px 4px 0; }
-    .contact a { display: inline-block; margin: 0 18px 6px 0; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .hero { padding: 64px 0 44px; }
+    .lead { max-width: none; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    section { padding-bottom: 28px; }
+    .btn { flex: 1 1 calc(50% - 5px); min-width: 140px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .btn { transition: none; }
+    .card:hover { transform: none; }
   }
 </style>
 </head>
 <body>
-<main>
-  <header>
+<div class="wrap">
+
+  <header class="hero">
     <h1>Samy Gamal Elshaeir</h1>
-    <p class="lede">Computer science student at King Salman International University in Egypt, graduating in 2028. I build Flutter and Python apps end to end.</p>
+    <p class="lead">I build apps end to end. Flutter and Python, from the first screen to the build you can download and run.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/samygamalelshaeir-lab">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/samy-gamal-elshaeir-181b48357">LinkedIn</a>
+      <a class="btn" href="mailto:samygamalelshaeir@gmail.com">Email</a>
+      <a class="btn primary" href="assets/Samy-CV.pdf" download>Download CV</a>
+    </div>
+    <p class="meta">Computer science student at King Salman International University, graduating 2028<span>&#183;</span>Egypt<span>&#183;</span>Open to internships</p>
   </header>
 
   <section aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
+    <h2 class="label" id="projects">Projects</h2>
+    <div class="grid">
 
-    <article class="proj">
-      <h3>Arabic AAC board</h3>
-      <p>A speech board for people who cannot speak. You pick a phrase with a mouse, a hand, your head or your eyes, and the app says it out loud.</p>
-      <p class="links"><a href="https://samygamalelshaeir-lab.github.io/arabic-aac-demo/">Live demo</a></p>
-    </article>
+      <article class="card">
+        <a class="shot" href="https://samygamalelshaeir-lab.github.io/arabic-aac-demo/" aria-label="Open the Arabic AAC board demo">
+          <img src="assets/aac.webp" alt="The Arabic AAC board: a grid of large phrase buttons with a camera control bar at the top" width="960" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <h3>Arabic AAC board</h3>
+          <p>A speech board for people who cannot speak. Pick a phrase with a mouse, a hand, your head or your eyes, and the app says it out loud.</p>
+          <p class="stack">HTML, JavaScript, MediaPipe</p>
+          <p class="card-links"><a href="https://samygamalelshaeir-lab.github.io/arabic-aac-demo/">Live demo</a><a href="https://github.com/samygamalelshaeir-lab/arabic-aac-demo">Code</a></p>
+        </div>
+      </article>
 
-    <article class="proj">
-      <h3>Medical appointment app</h3>
-      <p>A clinic booking app in Flutter and Firebase. Patients find a doctor and book a slot, doctors approve or reject the booking, and video consultations run in the app.</p>
-      <p class="links"><a href="https://medical-appointment-demo-19795.web.app">Live demo</a><a href="https://github.com/samygamalelshaeir-lab/medical-appointment-system">Code</a></p>
-    </article>
+      <article class="card">
+        <a class="shot" href="https://medical-appointment-demo-19795.web.app" aria-label="Open the medical appointment app demo">
+          <img src="assets/medical.webp" alt="The medical appointment app home screen with specialty filters and a list of doctors" width="960" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <h3>Medical appointment app</h3>
+          <p>A clinic booking app. Patients find a doctor and book a slot, doctors approve or reject the booking, and video consultations run from a link on the appointment.</p>
+          <p class="stack">Flutter, Dart, Firebase Auth, Firestore</p>
+          <p class="card-links"><a href="https://medical-appointment-demo-19795.web.app">Live demo</a><a href="https://github.com/samygamalelshaeir-lab/medical-appointment-system">Code</a></p>
+        </div>
+      </article>
 
-    <article class="proj">
-      <h3>Body Dots</h3>
-      <p>Webcam body tracking. It draws the person in front of the camera as dots joined by bones, measures posture against published ranges, and writes an Arabic PDF report.</p>
-      <p class="links"><a href="https://github.com/samygamalelshaeir-lab/body-dots">Code</a><a href="https://github.com/samygamalelshaeir-lab/body-dots/releases/latest">Download</a></p>
-    </article>
+      <article class="card">
+        <a class="shot" href="https://github.com/samygamalelshaeir-lab/body-dots" aria-label="Open the Body Dots repository">
+          <img src="assets/bodydots.webp" alt="Body Dots tracking a person as dots joined by bones on a dark camera view" width="960" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <h3>Body Dots</h3>
+          <p>Webcam body tracking. It draws the person in front of the camera as dots joined by bones, measures posture against published ranges, and writes a PDF report.</p>
+          <p class="stack">Python, OpenCV, MediaPipe</p>
+          <p class="card-links"><a href="https://github.com/samygamalelshaeir-lab/body-dots">Code</a><a href="https://github.com/samygamalelshaeir-lab/body-dots/releases/latest">Download</a></p>
+        </div>
+      </article>
 
-    <article class="proj">
-      <h3>Hand Control</h3>
-      <p>Twenty hand gestures that move the mouse and press keys, using only the laptop camera. It ships as one Windows exe.</p>
-      <p class="links"><a href="https://github.com/samygamalelshaeir-lab/hand-control">Code</a><a href="https://github.com/samygamalelshaeir-lab/hand-control/releases/latest">Download</a></p>
-    </article>
+      <article class="card">
+        <a class="shot" href="https://github.com/samygamalelshaeir-lab/hand-control" aria-label="Open the Hand Control repository">
+          <img src="assets/handcontrol.webp" alt="Hand Control window showing a tracked hand, the detected gesture and the mapped action" width="960" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <h3>Hand Control</h3>
+          <p>Twenty hand gestures that move the mouse and press keys, using only the laptop camera. It ships as one Windows exe.</p>
+          <p class="stack">Python, MediaPipe, PyAutoGUI</p>
+          <p class="card-links"><a href="https://github.com/samygamalelshaeir-lab/hand-control">Code</a><a href="https://github.com/samygamalelshaeir-lab/hand-control/releases/latest">Download</a></p>
+        </div>
+      </article>
 
-    <article class="proj">
-      <h3>Style Check</h3>
-      <p>An estimate of how a news article is written, for Arabic and English text. It describes the writing, not whether the story is true.</p>
-      <p class="links"><a href="https://samygamalelshaeir-lab.github.io/style-check/">Live demo</a><a href="https://github.com/samygamalelshaeir-lab/style-check">Code</a></p>
-    </article>
+      <article class="card">
+        <a class="shot" href="https://samygamalelshaeir-lab.github.io/style-check/" aria-label="Open the Style Check demo">
+          <img src="assets/stylecheck.webp" alt="Style Check running an estimate on an English article and showing the result" width="960" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <h3>Style Check</h3>
+          <p>An estimate of how a news article is written, not a verdict on whether it is true. The model runs in your browser, so the text never leaves the page.</p>
+          <p class="stack">JavaScript, scikit-learn, 0.9869 macro-F1</p>
+          <p class="card-links"><a href="https://samygamalelshaeir-lab.github.io/style-check/">Live demo</a><a href="https://github.com/samygamalelshaeir-lab/style-check">Code</a></p>
+        </div>
+      </article>
 
-    <article class="proj">
-      <h3>Fake news detection</h3>
-      <p>TF-IDF features and three scikit-learn classifiers compared on 44,898 news articles.</p>
-      <p class="links"><a href="https://github.com/samygamalelshaeir-lab/Fake-New-Detection-Project">Code</a></p>
-    </article>
+      <article class="card">
+        <a class="shot" href="https://github.com/samygamalelshaeir-lab/Fake-New-Detection-Project" aria-label="Open the fake news detection repository">
+          <img src="assets/fakenews.webp" alt="Bar chart comparing accuracy, precision, recall and F1 for three classifiers" width="684" height="427" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <h3>Fake news detection</h3>
+          <p>TF-IDF features and three scikit-learn classifiers compared on 44,898 news articles. Random Forest reached 0.998 F1 on the held-out set.</p>
+          <p class="stack">Python, scikit-learn, pandas, Jupyter</p>
+          <p class="card-links"><a href="https://github.com/samygamalelshaeir-lab/Fake-New-Detection-Project">Code</a></p>
+        </div>
+      </article>
+
+    </div>
   </section>
 
   <section aria-labelledby="skills">
-    <h2 id="skills">Skills</h2>
-    <p class="skills">Python and Flutter most days. OpenCV and MediaPipe when a camera is involved, scikit-learn for machine learning, Firebase when an app needs a backend. C++ and Java from university.</p>
+    <h2 class="label" id="skills">Skills</h2>
+    <ul class="chips">
+      <li>Python</li>
+      <li>Flutter</li>
+      <li>Dart</li>
+      <li>JavaScript</li>
+      <li>Java</li>
+      <li>C++</li>
+      <li>Django</li>
+      <li>Firebase</li>
+      <li>OpenCV</li>
+      <li>MediaPipe</li>
+      <li>scikit-learn</li>
+      <li>pandas</li>
+      <li>NumPy</li>
+      <li>SQL</li>
+      <li>Git</li>
+    </ul>
   </section>
 
   <section aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <p class="contact"><a href="https://github.com/samygamalelshaeir-lab">GitHub</a><a href="https://www.linkedin.com/in/samy-gamal-elshaeir-181b48357">LinkedIn</a><a href="mailto:samygamalelshaeir@gmail.com">Email</a></p>
+    <h2 class="label" id="contact">Contact</h2>
+    <ul class="contact-list">
+      <li><a href="https://github.com/samygamalelshaeir-lab">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/samy-gamal-elshaeir-181b48357">LinkedIn</a></li>
+      <li><a href="mailto:samygamalelshaeir@gmail.com">samygamalelshaeir@gmail.com</a></li>
+      <li><a href="https://samygamalelshaeir-lab.github.io/">samygamalelshaeir-lab.github.io</a></li>
+    </ul>
   </section>
 
-  <footer>Egypt</footer>
-</main>
+  <footer>Samy Gamal Elshaeir. Egypt.</footer>
+
+</div>
 </body>
 </html>
