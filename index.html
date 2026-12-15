@@ -151,6 +151,23 @@
     line-height: 1.4;
   }
 
+  /* certifications */
+  .certs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .certs li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .cert-name { color: var(--text); }
+  .cert-issuer { color: var(--muted); font-size: 14px; margin-left: auto; }
+  @media (max-width: 620px) {
+    .cert-issuer { margin-left: 0; flex-basis: 100%; }
+  }
+
   /* contact */
   .contact-list { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
   footer {
@@ -286,7 +303,25 @@
       <li>pandas</li>
       <li>NumPy</li>
       <li>SQL</li>
+      <li>MySQL</li>
       <li>Git</li>
+      <li>Linux</li>
+      <li>Bash</li>
+      <li>Figma</li>
+      <li>VS Code</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="certs">
+    <h2 class="label" id="certs">Certifications</h2>
+    <ul class="certs">
+      <li><span class="cert-name">Huawei ICT Academy: Cloud Computing</span><span class="cert-issuer">Huawei, Certificate of Completion</span></li>
+      <li><span class="cert-name">Django Web Framework</span><span class="cert-issuer">Meta, Coursera</span></li>
+      <li><span class="cert-name">Database Management with Java and SQL</span><span class="cert-issuer">Amazon, Coursera</span></li>
+      <li><span class="cert-name">Introduction to Software Engineering</span><span class="cert-issuer">IBM, Coursera</span></li>
+      <li><span class="cert-name">Data Structures in C</span><span class="cert-issuer">University of Michigan, Coursera</span></li>
+      <li><span class="cert-name">Object-Oriented Programming with Java</span><span class="cert-issuer">Universidad de Palermo, Coursera</span></li>
+      <li><span class="cert-name">AI Foundations: How Artificial Intelligence Works</span><span class="cert-issuer">IBM, Coursera</span></li>
     </ul>
   </section>
 
